@@ -1,0 +1,425 @@
+import React from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import {
+  Building2,
+  Wallet,
+  BarChart3,
+  CalendarCheck2,
+  CheckCircle2,
+  AlertTriangle,
+  Download,
+  Mail,
+  MapPin,
+  Info,
+} from "lucide-react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  BarChart,
+  Bar,
+  Legend,
+} from "recharts";
+
+// -----------------------------
+// Mock Data (replace with live)
+// -----------------------------
+const kpi = {
+  totalBudget: 22600000, // $22.6M
+  stateAid: 576000,
+  committed: 8150000,
+  spentToDate: 4925000,
+  overallProgressPct: 34,
+  changeOrdersPct: 1.2,
+  contingencyRemainingPct: 72,
+};
+
+const spendMonthly = [
+  { month: "Apr", spent: 120000, committed: 350000 },
+  { month: "May", spent: 240000, committed: 680000 },
+  { month: "Jun", spent: 410000, committed: 910000 },
+  { month: "Jul", spent: 520000, committed: 1210000 },
+  { month: "Aug", spent: 640000, committed: 1445000 },
+  { month: "Sep", spent: 820000, committed: 1710000 },
+  { month: "Oct", spent: 1020000, committed: 1990000 },
+];
+
+const allocation = [
+  { name: "WTB Expansion", value: 0.58 },
+  { name: "Safety & Security", value: 0.12 },
+  { name: "HVAC / Energy", value: 0.17 },
+  { name: "Site & ADA", value: 0.07 },
+  { name: "Soft Costs", value: 0.06 },
+];
+
+const milestones = [
+  {
+    title: "Referendum Approval",
+    date: "Mar 11, 2025",
+    status: "complete",
+    desc: "Voters approve the plan to expand WTB and consolidate campuses.",
+  },
+  {
+    title: "Architectural Design",
+    date: "May–Aug 2025",
+    status: "complete",
+    desc: "Schematic design, educational specs, and LRFP alignment.",
+  },
+  {
+    title: "Bid & Award",
+    date: "Sep–Dec 2025",
+    status: "in-progress",
+    desc: "Public bidding; Board award of prime contracts.",
+  },
+  {
+    title: "Groundbreaking",
+    date: "Jan 2026",
+    status: "up-next",
+    desc: "Site work, utilities, and staging begin.",
+  },
+  {
+    title: "WTB Addition Enclosed",
+    date: "Fall 2026",
+    status: "future",
+    desc: "Exterior envelope complete; interior build-out.",
+  },
+  {
+    title: "Elementary Transition to WTB",
+    date: "Fall 2027",
+    status: "future",
+    desc: "Unified PreK–8 campus opens; SRD closure complete.",
+  },
+];
+
+const docs = [
+  { name: "Project Overview (1-pager)", href: "#" },
+  { name: "Bid Timeline & Phasing", href: "#" },
+  { name: "FAQ for Families", href: "#" },
+  { name: "Quarterly Financial Report", href: "#" },
+];
+
+const COLORS = ["#C8102E", "#111111", "#6B7280", "#9CA3AF", "#EF4444"]; // red / black / grays
+
+function dollars(n: number) {
+  return n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+}
+
+export default function ReferendumDashboard() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-zinc-100 text-zinc-900">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-700 text-white font-bold">B</div>
+            <div>
+              <h1 className="text-lg font-semibold leading-tight">
+                Bloomingdale Public Schools
+              </h1>
+              <p className="text-xs text-zinc-500 -mt-0.5">
+                Empowering Minds. Embracing Differences. Enriching Communities.
+              </p>
+            </div>
+          </div>
+          <Button className="bg-red-700 hover:bg-red-800 text-white" size="sm">
+            <Download className="mr-2 h-4 w-4" /> Download Latest Report
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="mx-auto max-w-7xl px-4 pt-10 pb-6">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200">
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="md:col-span-2">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+                Referendum Community Dashboard
+              </h2>
+              <p className="mt-2 max-w-2xl text-zinc-600">
+                A transparent, living snapshot of **your tax dollars at work**—progress made, funds committed, and what’s coming next.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <Badge className="bg-red-700 hover:bg-red-700">Updated: Oct 27, 2025</Badge>
+                <Badge variant="outline" className="border-zinc-300 text-zinc-700">
+                  <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Quarterly Refresh
+                </Badge>
+                <Badge variant="outline" className="border-zinc-300 text-zinc-700">
+                  <Info className="mr-1.5 h-3.5 w-3.5" /> Demo Data
+                </Badge>
+              </div>
+            </div>
+            <div className="flex flex-col justify-between rounded-xl bg-zinc-50 p-4 ring-1 ring-zinc-200">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-zinc-600">Overall Progress</span>
+                <span className="text-sm font-semibold text-zinc-900">{kpi.overallProgressPct}%</span>
+              </div>
+              <Progress value={kpi.overallProgressPct} className="mt-2 h-2" />
+              <div className="mt-3 grid grid-cols-2 gap-3 text-xs text-zinc-600">
+                <div className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 text-green-600"/> On-time</div>
+                <div className="flex items-center gap-1"><AlertTriangle className="h-3.5 w-3.5 text-amber-600"/> Risks managed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* KPI Cards */}
+      <section className="mx-auto max-w-7xl px-4 pb-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Card className="shadow-sm">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-zinc-600">Total Budget</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-end justify-between">
+              <div className="text-2xl font-bold">{dollars(kpi.totalBudget)}</div>
+              <Wallet className="h-5 w-5 text-zinc-400" />
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-zinc-600">Committed</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-end justify-between">
+              <div>
+                <div className="text-2xl font-bold">{dollars(kpi.committed)}</div>
+                <p className="text-xs text-zinc-500">Contracts awarded to date</p>
+              </div>
+              <Building2 className="h-5 w-5 text-zinc-400" />
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-zinc-600">Spent to Date</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-end justify-between">
+              <div>
+                <div className="text-2xl font-bold">{dollars(kpi.spentToDate)}</div>
+                <p className="text-xs text-zinc-500">Includes construction & soft costs</p>
+              </div>
+              <BarChart3 className="h-5 w-5 text-zinc-400" />
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-zinc-600">State Aid</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-end justify-between">
+              <div>
+                <div className="text-2xl font-bold">{dollars(kpi.stateAid)}</div>
+                <p className="text-xs text-zinc-500">Applied to eligible costs</p>
+              </div>
+              <Wallet className="h-5 w-5 text-zinc-400" />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Charts & Allocation */}
+      <section className="mx-auto max-w-7xl px-4 py-4">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <Card className="shadow-sm lg:col-span-2">
+            <CardHeader>
+              <CardTitle>Spending & Commitments Over Time</CardTitle>
+            </CardHeader>
+            <CardContent className="h-[280px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={spendMonthly}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis tickFormatter={(v)=>`$${(v/1000).toFixed(0)}k`} />
+                  <Tooltip formatter={(v)=>dollars(Number(v))} />
+                  <Legend />
+                  <Bar dataKey="committed" name="Committed" fill="#111111" radius={[4,4,0,0]} />
+                  <Bar dataKey="spent" name="Spent" fill="#C8102E" radius={[4,4,0,0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle>Budget Allocation</CardTitle>
+            </CardHeader>
+            <CardContent className="h-[280px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    dataKey="value"
+                    data={allocation}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={40}
+                    outerRadius={70}
+                    paddingAngle={2}
+                    label={(d)=>`${d.name}`}
+                  >
+                    {allocation.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip formatter={(v)=>`${(Number(v)*100).toFixed(0)}%`} />
+                </PieChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Milestones & Updates */}
+      <section className="mx-auto max-w-7xl px-4 pb-8">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <Card className="shadow-sm lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><CalendarCheck2 className="h-5 w-5 text-red-700"/> Key Milestones</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ol className="relative ml-3 space-y-6 border-l border-zinc-200 pl-6">
+                {milestones.map((m, i) => (
+                  <li key={i} className="group">
+                    <span className={`absolute -left-2.5 top-1.5 h-3.5 w-3.5 rounded-full border ${
+                      m.status === "complete" ? "bg-green-600 border-green-700" :
+                      m.status === "in-progress" ? "bg-amber-500 border-amber-600 animate-pulse" :
+                      m.status === "up-next" ? "bg-blue-600 border-blue-700" :
+                      "bg-zinc-400 border-zinc-500"
+                    }`}></span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-medium">{m.title}</p>
+                      {m.status === "complete" && <Badge className="bg-green-600">Complete</Badge>}
+                      {m.status === "in-progress" && <Badge className="bg-amber-500">In Progress</Badge>}
+                      {m.status === "up-next" && <Badge className="bg-blue-600">Up Next</Badge>}
+                      {m.status === "future" && <Badge variant="outline">Planned</Badge>}
+                    </div>
+                    <p className="text-sm text-zinc-600">{m.date} — {m.desc}</p>
+                  </li>
+                ))}
+              </ol>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Info className="h-5 w-5 text-red-700"/> Latest Updates</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-zinc-700">
+              <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200">
+                Contractor walkthroughs scheduled for Nov 12–14. Community Q&A on Nov 20 at WTB cafetorium.
+              </div>
+              <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200">
+                Design refinements reduced projected operating costs by 3.4% over 10 years.
+              </div>
+              <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200">
+                Transportation routing study will be shared in the next dashboard refresh.
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Documents & FAQ */}
+      <section className="mx-auto max-w-7xl px-4 pb-16">
+        <div className="grid gap-4 lg:grid-cols-3">
+          <Card className="shadow-sm lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Download className="h-5 w-5 text-red-700"/> Documents</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-3 md:grid-cols-2">
+              {docs.map((d, i) => (
+                <a key={i} href={d.href} className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white p-3 text-sm hover:shadow-sm">
+                  <span className="font-medium text-zinc-800">{d.name}</span>
+                  <Download className="h-4 w-4 text-zinc-500"/>
+                </a>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle>FAQ</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger>How will this affect my taxes?</AccordionTrigger>
+                  <AccordionContent>
+                    The approved plan includes state aid and phasing to manage local impact. Detailed projections appear in each quarterly financial report.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
+                  <AccordionTrigger>What is the timeline?</AccordionTrigger>
+                  <AccordionContent>
+                    See milestones above. This dashboard will publish any schedule changes promptly with reasons and next steps.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-3">
+                  <AccordionTrigger>How will construction impact students?</AccordionTrigger>
+                  <AccordionContent>
+                    Safety and continuity plans prioritize instruction first. Work is staged to minimize disruption, with regular air quality and noise monitoring.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Newsletter / Call to Action */}
+      <section className="border-t bg-white/70 py-10">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-200">
+            <div className="grid gap-4 md:grid-cols-3">
+              <div className="md:col-span-2">
+                <h3 className="text-xl font-semibold">Stay in the loop</h3>
+                <p className="text-sm text-zinc-600">Subscribe for monthly progress updates, photos, and milestone announcements.</p>
+                <div className="mt-3 flex gap-2">
+                  <Input placeholder="Your email" className="bg-white" />
+                  <Button className="bg-red-700 hover:bg-red-800 text-white"><Mail className="mr-2 h-4 w-4"/> Subscribe</Button>
+                </div>
+              </div>
+              <div className="flex items-center justify-center">
+                <div className="text-center">
+                  <p className="text-xs uppercase tracking-wide text-zinc-500">Questions?</p>
+                  <a className="text-sm font-medium text-red-700 hover:underline" href="#">Contact the Business Office</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p className="mt-4 text-center text-xs text-zinc-500">This page is a mockup for demonstration purposes. Replace sample data with live figures before publishing.</p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-6 text-center text-xs text-zinc-500">
+          © {new Date().getFullYear()} Bloomingdale Public Schools • Empowering Minds • Embracing Differences • Enriching Communities
+        </div>
+      </footer>
+    </div>
+  );
+}
+
